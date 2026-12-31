@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <script>
+        // The docs' theme choice (docs-site/src/theme.ts), set before the page paints: the cs-theme cookie, then
+        // localStorage, and dark when neither holds one
+        try
+        {
+            const stored = document.cookie.split('; ').find(c => c.startsWith('cs-theme='))?.split('=')[1] ?? localStorage.getItem('cs-theme');
+            if (stored === 'light') document.documentElement.dataset.theme = 'light';
+        }
+        catch
+        {
+            // Storage is blocked: the page stays dark
+        }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PaySignal — Payments as signals</title>
+    <meta name="description" content="PaySignal starts the payment with your provider, verifies its webhooks and calls your handlers for purchases, renewals and cancellations." />
+    <link rel="canonical" href="https://paysignal.dev/" />
+    <meta property="og:title" content="PaySignal — Payments as signals" />
+    <meta property="og:description" content="PaySignal starts the payment with your provider, verifies its webhooks and calls your handlers for purchases, renewals and cancellations." />
+    <meta property="og:url" content="https://paysignal.dev/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="assets/favicon.ico" />
+    <link rel="stylesheet" href="assets/css/relayout.css" />
+    <link rel="stylesheet" href="assets/css/pages-base.css" />
+    <link rel="stylesheet" href="assets/css/brand.css" />
+    <link rel="stylesheet" href="assets/css/home.css" />
+    <script type="module" src="assets/js/home.js"></script>
+    <script defer src="assets/js/product-pages.js"></script>
+    <script defer src="/assets/js/analytics.js" data-client-id="0fb58d41-3dcb-4c8f-8722-b75cb9806702"></script>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner rl-row rl-nowrap rl-justify-between">
+            <a href="./" class="nav-logo">
+                <img src="assets/images/paysignal-mark.svg" alt="" class="nav-logo-mark" />
+                <span class="nav-logo-word" translate="no">PaySignal</span>
+            </a>
+            <button type="button" class="theme-btn" aria-label="Toggle theme" title="Toggle theme">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="rl-column">
+        <section class="section section-hero">
+            <div class="hero-glow"></div>
+            <div class="container rl-column rl-gap-2xl">
+                <div class="rl-column rl-align-center rl-text-center rl-gap-l">
+                    <div class="rl-row rl-gap-s rl-justify-center">
+                        <span class="badge">Pre-release</span>
+                    </div>
+                    <h1 class="section-title section-title--hero">
+                        <span class="hero-title">Payments as signals</span>
+                    </h1>
+                    <p class="section-body">Configure your payment provider and add the web components to your UI.<br />PaySignal starts checkout and signals your handlers on each purchase, renewal and cancellation.</p>
+                </div>
+
+                <div class="rl-row rl-gap-m rl-justify-center">
+                    <a href="docs/" class="btn btn-brand btn-lg">Documentation</a>
+                </div>
+
+                <div class="rl-column rl-gap-xl rl-align-center rl-text-center">
+                    <p class="hero-note">An ASP.NET Core package for the backend,<br />and framework-agnostic web components for the checkout UI.</p>
+                    <div class="sdk-strip">
+                        <div class="sdk-item">
+                            <svg class="sdk-icon-fa sdk-icon-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M278.7 64.7C296 68.4 307 85.4 303.3 102.7L284.2 192L410.7 192L432.7 89.3C436.4 72 453.4 61 470.7 64.7C488 68.4 499 85.4 495.3 102.7L476.2 192L544 192C561.7 192 576 206.3 576 224C576 241.7 561.7 256 544 256L462.4 256L435 384L502.8 384C520.5 384 534.8 398.3 534.8 416C534.8 433.7 520.5 448 502.8 448L421.2 448L399.2 550.7C395.5 568 378.5 579 361.2 575.3C343.9 571.6 332.9 554.6 336.6 537.3L355.7 448L229.2 448L207.2 550.7C203.5 568 186.5 579 169.2 575.3C151.9 571.6 140.9 554.6 144.6 537.3L163.8 448L96 448C78.3 448 64 433.7 64 416C64 398.3 78.3 384 96 384L177.6 384L205 256L137.2 256C119.5 256 105.2 241.7 105.2 224C105.2 206.3 119.5 192 137.2 192L218.8 192L240.8 89.3C244.4 72 261.4 61 278.7 64.7zM270.4 256L243 384L369.5 384L396.9 256L270.4 256z"/></svg>
+                            <a class="sdk-item-name" href="https://github.com/paysignal/paysignal-dotnet" target="_blank" rel="noopener noreferrer" aria-label="ASP.NET Core backend on GitHub">ASP.NET Core</a>
+                            <span class="sdk-item-links">
+                                <a href="https://www.nuget.org/packages/PaySignal" target="_blank" rel="noopener noreferrer">NuGet</a>
+                            </span>
+                        </div>
+                        <div class="sdk-item">
+                            <svg class="sdk-icon-fa sdk-icon-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M392.8 65.2C375.8 60.3 358.1 70.2 353.2 87.2L225.2 535.2C220.3 552.2 230.2 569.9 247.2 574.8C264.2 579.7 281.9 569.8 286.8 552.8L414.8 104.8C419.7 87.8 409.8 70.1 392.8 65.2zM457.4 201.3C444.9 213.8 444.9 234.1 457.4 246.6L530.8 320L457.4 393.4C444.9 405.9 444.9 426.2 457.4 438.7C469.9 451.2 490.2 451.2 502.7 438.7L598.7 342.7C611.2 330.2 611.2 309.9 598.7 297.4L502.7 201.4C490.2 188.9 469.9 188.9 457.4 201.4zM182.7 201.3C170.2 188.8 149.9 188.8 137.4 201.3L41.4 297.3C28.9 309.8 28.9 330.1 41.4 342.6L137.4 438.6C149.9 451.1 170.2 451.1 182.7 438.6C195.2 426.1 195.2 405.8 182.7 393.3L109.3 320L182.6 246.6C195.1 234.1 195.1 213.8 182.6 201.3z"/></svg>
+                            <a class="sdk-item-name" href="https://github.com/paysignal/paysignal-ui" target="_blank" rel="noopener noreferrer" aria-label="Web components on GitHub">Web components</a>
+                            <span class="sdk-item-links">
+                                <a href="https://www.npmjs.com/package/@paysignal/ui" target="_blank" rel="noopener noreferrer">npm</a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-sunken">
+            <div class="container rl-column rl-gap-2xl">
+                <div class="rl-column rl-gap-l rl-align-center rl-text-center">
+                    <h2 class="section-title section-title--sub try-title">Add checkout and payment handlers in minutes</h2>
+                    <p class="hero-note">Paddle and Stripe work the same way: register the provider and your handlers.<br />Put the buy button on your pricing page, and PaySignal creates the checkout and sends the buyer to it.</p>
+                </div>
+
+                <div class="rl-column rl-gap-l" data-try>
+                    <div class="rl-row rl-gap-s rl-justify-center" role="group" aria-label="Payment provider">
+                        <button type="button" class="try-toggle" data-chip="paddle" aria-pressed="true">Paddle</button>
+                        <button type="button" class="try-toggle" data-chip="stripe" aria-pressed="false">Stripe</button>
+                    </div>
+
+                    <div class="try-panes">
+                        <div class="rl-column rl-gap-m try-column try-backend">
+                            <p class="section-label rl-text-center try-caption">Backend</p>
+                            <div class="try-stack rl-height-fill">
+                                <div class="code-window rl-column try-code" data-variant="paddle" data-active>
+                                    <div class="code-titlebar"><span class="code-filename">appsettings.json</span></div>
+                                    <div class="code-body" role="group" aria-label="appsettings.json" tabindex="0">
+                                        <span class="try-line"><span class="t-attr">"PaySignal"</span>: {</span>
+                                        <span class="try-line try-diff">    <span class="t-attr">"Paddle"</span>: {</span>
+                                        <span class="try-line try-diff">        <span class="t-attr">"ApiKey"</span>: <span class="t-val">"…"</span>,</span>
+                                        <span class="try-line">        <span class="t-attr">"WebhookSecret"</span>: <span class="t-val">"…"</span>,</span>
+                                        <span class="try-line">        <span class="t-attr">"CheckoutSigningKey"</span>: <span class="t-val">"…"</span></span>
+                                        <span class="try-line">    }</span>
+                                        <span class="try-line">}</span>
+                                    </div>
+                                    <div class="code-titlebar try-file"><span class="code-filename">Program.cs</span></div>
+                                    <div class="code-body try-scroll" role="group" aria-label="Program.cs" tabindex="0">
+                                        <span class="try-line">builder.Services</span>
+                                        <span class="try-line">    .AddPaySignal(builder.Configuration)</span>
+                                        <span class="try-line try-diff">    .AddPaddle()</span>
+                                        <span class="try-line">    .AddHandler&lt;Purchased, GrantAccess&gt;();</span>
+                                        <span class="try-line"> </span>
+                                        <span class="try-line">var app = builder.Build();</span>
+                                        <span class="try-line">app.MapPaySignal();</span>
+                                        <span class="try-line"> </span>
+                                        <span class="try-line">app.MapPost(<span class="t-val">"/api/checkout"</span>, async (</span>
+                                        <span class="try-line">    CheckoutBody body, ClaimsPrincipal user,</span>
+                                        <span class="try-line">    IPaySignal paySignal) =&gt;</span>
+                                        <span class="try-line">{</span>
+                                        <span class="try-line">    var request = new CheckoutRequest(</span>
+                                        <span class="try-line">        Catalogue.PriceFor(body.Item),</span>
+                                        <span class="try-line try-diff">        UserId(user), body.Item);</span>
+                                        <span class="try-line">    return Results.Ok(await paySignal</span>
+                                        <span class="try-line">        .CreateCheckoutAsync(request));</span>
+                                        <span class="try-line">}).RequireAuthorization();</span>
+                                    </div>
+                                    <div class="code-titlebar try-file"><span class="code-filename">GrantAccess.cs</span></div>
+                                    <div class="code-body" role="group" aria-label="GrantAccess.cs" tabindex="0">
+                                        <span class="try-line">class GrantAccess(Plans plans)</span>
+                                        <span class="try-line">    : IPaymentHandler&lt;Purchased&gt;</span>
+                                        <span class="try-line">{</span>
+                                        <span class="try-line">    public Task HandleAsync(</span>
+                                        <span class="try-line">        Purchased signal,</span>
+                                        <span class="try-line">        CancellationToken ct) =&gt;</span>
+                                        <span class="try-line">        plans.GrantAsync(</span>
+                                        <span class="try-line">            signal.Subject, signal.Item, ct);</span>
+                                        <span class="try-line">}</span>
+                                    </div>
+                                </div>
+                                <div class="code-window rl-column try-code" data-variant="stripe">
+                                    <div class="code-titlebar"><span class="code-filename">appsettings.json</span></div>
+                                    <div class="code-body" role="group" aria-label="appsettings.json" tabindex="0">
+                                        <span class="try-line"><span class="t-attr">"PaySignal"</span>: {</span>
+                                        <span class="try-line try-diff">    <span class="t-attr">"Stripe"</span>: {</span>
+                                        <span class="try-line try-diff">        <span class="t-attr">"SecretKey"</span>: <span class="t-val">"…"</span>,</span>
+                                        <span class="try-line">        <span class="t-attr">"WebhookSecret"</span>: <span class="t-val">"…"</span>,</span>
+                                        <span class="try-line">        <span class="t-attr">"CheckoutSigningKey"</span>: <span class="t-val">"…"</span></span>
+                                        <span class="try-line">    }</span>
+                                        <span class="try-line">}</span>
+                                    </div>
+                                    <div class="code-titlebar try-file"><span class="code-filename">Program.cs</span></div>
+                                    <div class="code-body try-scroll" role="group" aria-label="Program.cs" tabindex="0">
+                                        <span class="try-line">builder.Services</span>
+                                        <span class="try-line">    .AddPaySignal(builder.Configuration)</span>
+                                        <span class="try-line try-diff">    .AddStripe()</span>
+                                        <span class="try-line">    .AddHandler&lt;Purchased, GrantAccess&gt;();</span>
+                                        <span class="try-line"> </span>
+                                        <span class="try-line">var app = builder.Build();</span>
+                                        <span class="try-line">app.MapPaySignal();</span>
+                                        <span class="try-line"> </span>
+                                        <span class="try-line">app.MapPost(<span class="t-val">"/api/checkout"</span>, async (</span>
+                                        <span class="try-line">    CheckoutBody body, ClaimsPrincipal user,</span>
+                                        <span class="try-line">    IPaySignal paySignal) =&gt;</span>
+                                        <span class="try-line">{</span>
+                                        <span class="try-line">    var request = new CheckoutRequest(</span>
+                                        <span class="try-line">        Catalogue.PriceFor(body.Item),</span>
+                                        <span class="try-line try-diff">        UserId(user), body.Item,</span>
+                                        <span class="try-line try-diff">        ReturnUrl: thanksUrl);</span>
+                                        <span class="try-line">    return Results.Ok(await paySignal</span>
+                                        <span class="try-line">        .CreateCheckoutAsync(request));</span>
+                                        <span class="try-line">}).RequireAuthorization();</span>
+                                    </div>
+                                    <div class="code-titlebar try-file"><span class="code-filename">GrantAccess.cs</span></div>
+                                    <div class="code-body" role="group" aria-label="GrantAccess.cs" tabindex="0">
+                                        <span class="try-line">class GrantAccess(Plans plans)</span>
+                                        <span class="try-line">    : IPaymentHandler&lt;Purchased&gt;</span>
+                                        <span class="try-line">{</span>
+                                        <span class="try-line">    public Task HandleAsync(</span>
+                                        <span class="try-line">        Purchased signal,</span>
+                                        <span class="try-line">        CancellationToken ct) =&gt;</span>
+                                        <span class="try-line">        plans.GrantAsync(</span>
+                                        <span class="try-line">            signal.Subject, signal.Item, ct);</span>
+                                        <span class="try-line">}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rl-column rl-gap-m try-column try-frontend">
+                            <p class="section-label rl-text-center try-caption">Frontend</p>
+                            <div class="try-stack rl-height-fill">
+                                <div class="code-window rl-column try-code" data-variant="paddle" data-active>
+                                    <div class="code-titlebar"><span class="code-filename">pricing.html</span></div>
+                                    <div class="code-body" role="group" aria-label="pricing.html" tabindex="0">
+                                        <span class="try-line"><span class="t-tag">&lt;script</span> <span class="t-attr">defer</span> <span class="t-attr">src</span>=<span class="t-val">"paysignal-ui.js"</span><span class="t-tag">&gt;&lt;/script&gt;</span></span>
+                                        <span class="try-line"> </span>
+                                        <span class="try-line try-diff"><span class="t-cmt">&lt;!-- Paddle opens its checkout on a</span></span>
+                                        <span class="try-line try-diff"><span class="t-cmt">     page of yours, and checkout-url</span></span>
+                                        <span class="try-line try-diff"><span class="t-cmt">     is the address of that page --&gt;</span></span>
+                                        <span class="try-line"><span class="t-tag">&lt;paysignal-buy</span></span>
+                                        <span class="try-line">    <span class="t-attr">item</span>=<span class="t-val">"pro"</span></span>
+                                        <span class="try-line">    <span class="t-attr">endpoint</span>=<span class="t-val">"/api/checkout"</span></span>
+                                        <span class="try-line">    <span class="t-attr">label</span>=<span class="t-val">"Subscribe"</span></span>
+                                        <span class="try-line try-diff">    <span class="t-attr">checkout-url</span>=<span class="t-val">"https://pay.myapp.com/"</span></span>
+                                        <span class="try-line"><span class="t-tag">&gt;&lt;/paysignal-buy&gt;</span></span>
+                                    </div>
+                                    <div class="code-titlebar try-file"><span class="code-filename">checkout.html</span></div>
+                                    <div class="code-body" role="group" aria-label="checkout.html" tabindex="0">
+                                        <span class="try-line try-diff"><span class="t-cmt">&lt;!-- checkout-url points here. This page</span></span>
+                                        <span class="try-line try-diff"><span class="t-cmt">     opens the Paddle checkout and then</span></span>
+                                        <span class="try-line try-diff"><span class="t-cmt">     sends the buyer on to return-url --&gt;</span></span>
+                                        <span class="try-line try-diff"><span class="t-tag">&lt;script</span> <span class="t-attr">defer</span> <span class="t-attr">src</span>=<span class="t-val">"paysignal-ui.js"</span><span class="t-tag">&gt;&lt;/script&gt;</span></span>
+                                        <span class="try-line try-diff"> </span>
+                                        <span class="try-line try-diff"><span class="t-tag">&lt;paysignal-checkout</span></span>
+                                        <span class="try-line try-diff">    <span class="t-attr">client-token</span>=<span class="t-val">"live_…"</span></span>
+                                        <span class="try-line try-diff">    <span class="t-attr">return-url</span>=<span class="t-val">"https://myapp.com/thanks"</span></span>
+                                        <span class="try-line try-diff"><span class="t-tag">&gt;&lt;/paysignal-checkout&gt;</span></span>
+                                    </div>
+                                </div>
+                                <div class="code-window rl-column try-code" data-variant="stripe">
+                                    <div class="code-titlebar"><span class="code-filename">pricing.html</span></div>
+                                    <div class="code-body" role="group" aria-label="pricing.html" tabindex="0">
+                                        <span class="try-line"><span class="t-tag">&lt;script</span> <span class="t-attr">defer</span> <span class="t-attr">src</span>=<span class="t-val">"paysignal-ui.js"</span><span class="t-tag">&gt;&lt;/script&gt;</span></span>
+                                        <span class="try-line"> </span>
+                                        <span class="try-line try-diff"><span class="t-cmt">&lt;!-- Stripe hosts its own checkout page.</span></span>
+                                        <span class="try-line try-diff"><span class="t-cmt">     The button sends the buyer there, so</span></span>
+                                        <span class="try-line try-diff"><span class="t-cmt">     there is no checkout-url and no</span></span>
+                                        <span class="try-line try-diff"><span class="t-cmt">     checkout.html. The way back is the</span></span>
+                                        <span class="try-line try-diff"><span class="t-cmt">     ReturnUrl set in Program.cs --&gt;</span></span>
+                                        <span class="try-line"><span class="t-tag">&lt;paysignal-buy</span></span>
+                                        <span class="try-line">    <span class="t-attr">item</span>=<span class="t-val">"pro"</span></span>
+                                        <span class="try-line">    <span class="t-attr">endpoint</span>=<span class="t-val">"/api/checkout"</span></span>
+                                        <span class="try-line">    <span class="t-attr">label</span>=<span class="t-val">"Subscribe"</span></span>
+                                        <span class="try-line"><span class="t-tag">&gt;&lt;/paysignal-buy&gt;</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rl-column rl-gap-m try-column try-result">
+                            <p class="section-label rl-text-center try-caption">Result</p>
+                            <div class="rl-column rl-height-fill try-flow">
+                                <div class="code-window rl-column page-frame">
+                                    <div class="code-titlebar"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><span class="code-filename">myapp.com/pricing</span></div>
+                                    <div class="page-frame-body">
+                                        <div class="plan">
+                                            <p class="plan-name">Pro</p>
+                                            <p class="plan-price">$12 <span>a month</span></p>
+                                            <span class="btn btn-brand">Subscribe</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="try-stack rl-height-fill">
+                                    <div class="try-step" data-variant="paddle" data-active>
+                                        <div class="try-link">
+                                            <span class="try-link-line" aria-hidden="true"></span>
+                                            <p class="try-link-label"><strong>Subscribe</strong> takes the buyer to your checkout.html, which opens Paddle&rsquo;s checkout</p>
+                                            <span class="try-link-line try-link-line--arrow" aria-hidden="true"></span>
+                                        </div>
+                                        <div class="code-window rl-column page-frame">
+                                            <div class="code-titlebar"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><span class="code-filename">pay.myapp.com/?txn_id=txn_01h…</span></div>
+                                            <div class="page-frame-body rl-height-fill">
+                                                <div class="checkout-backdrop">
+                                                    <div class="checkout-panel">
+                                                        <div class="checkout-head">
+                                                            <span class="checkout-title">Checkout</span>
+                                                            <span class="checkout-summary">Pro, $12 a month</span>
+                                                        </div>
+                                                        <span class="checkout-field">Email</span>
+                                                        <span class="checkout-field">Card number</span>
+                                                        <span class="btn btn-brand checkout-pay">Pay $12</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="try-step" data-variant="stripe">
+                                        <div class="try-link">
+                                            <span class="try-link-line" aria-hidden="true"></span>
+                                            <p class="try-link-label"><strong>Subscribe</strong> takes the buyer to Stripe&rsquo;s own checkout page</p>
+                                            <span class="try-link-line try-link-line--arrow" aria-hidden="true"></span>
+                                        </div>
+                                        <div class="code-window rl-column page-frame">
+                                            <div class="code-titlebar"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><span class="code-filename">checkout.stripe.com/c/pay/cs_test_…</span></div>
+                                            <div class="page-frame-body rl-height-fill">
+                                                <div class="checkout-panel checkout-panel--page">
+                                                    <div class="checkout-head">
+                                                        <span class="checkout-title">Checkout</span>
+                                                        <span class="checkout-summary">Pro, $12 a month</span>
+                                                    </div>
+                                                    <span class="checkout-field">Email</span>
+                                                    <span class="checkout-field">Card number</span>
+                                                    <span class="btn btn-brand checkout-pay">Pay $12</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rl-column rl-gap-m try-then">
+                        <p class="section-label rl-text-center try-caption">After the buyer pays</p>
+                        <ol class="then-steps">
+                            <li class="then-step">
+                                <div class="try-stack">
+                                    <div class="then-variant" data-variant="paddle" data-active>
+                                        <p class="then-title">Paddle calls your webhook</p>
+                                        <p class="then-detail"><code class="try-diff">/paysignal/webhook/paddle</code></p>
+                                        <p class="then-detail"><code class="try-diff">transaction.completed</code></p>
+                                    </div>
+                                    <div class="then-variant" data-variant="stripe">
+                                        <p class="then-title">Stripe calls your webhook</p>
+                                        <p class="then-detail"><code class="try-diff">/paysignal/webhook/stripe</code></p>
+                                        <p class="then-detail"><code class="try-diff">checkout.session.completed</code></p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="then-step">
+                                <p class="then-title">PaySignal verifies it</p>
+                                <p class="then-detail">The signature, and that your checkout started the payment</p>
+                            </li>
+                            <li class="then-step">
+                                <p class="then-title">It raises a signal</p>
+                                <p class="then-detail"><code>Purchased</code>, the same for Paddle and Stripe</p>
+                            </li>
+                            <li class="then-step">
+                                <p class="then-title">Your handler runs</p>
+                                <p class="then-detail"><code>GrantAccess</code></p>
+                                <p class="then-detail">Your code, for example giving the buyer access</p>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container rl-column rl-gap-2xl">
+                <p class="section-label rl-text-center">Highlights</p>
+                <div class="rl-grid rl-grid-fit-2xl rl-gap-l">
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        </div>
+                        <p class="doc-card-title">Webhooks, verified</p>
+                        <p class="doc-card-body">PaySignal verifies each webhook's signature, and that your own checkout started the payment, before it turns it into a signal for your handlers.</p>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <p class="doc-card-title">Seven neutral signals</p>
+                        <p class="doc-card-body"><code>Purchased</code>, <code>Renewed</code>, <code>RenewalChanged</code>, <code>Ended</code>, <code>Refunded</code>, <code>ChargedBack</code> and <code>ChargebackReversed</code>. Your handlers know the signals, not the provider's event names.</p>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                        </div>
+                        <p class="doc-card-title">Provider API calls, included</p>
+                        <p class="doc-card-body">Create a checkout, open the customer portal, look up a purchase and cancel a subscription, through one injected service, <code>IPaySignal</code>.</p>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                        </div>
+                        <p class="doc-card-title">Stores nothing by default</p>
+                        <p class="doc-card-body">PaySignal keeps no subscription state: your app records what it needs. The one thing it can store is the delivery log, and you opt into it.</p>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <p class="doc-card-title">An admin area</p>
+                        <p class="doc-card-body">An opt-in page for your staff with a log of every delivery, a check of the provider's webhook setup and a way to send a test event. Your own access rule gates it.</p>
+                    </div>
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <p class="doc-card-title">Web components</p>
+                        <p class="doc-card-body"><code>&lt;paysignal-buy&gt;</code> starts a checkout, <code>&lt;paysignal-checkout&gt;</code> hosts Paddle's checkout page and <code>&lt;paysignal-portal&gt;</code> opens the customer portal. They work in any framework or none, and take the look of your page.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- The product sites' footer, drawn by product-pages.js from the portal's sites.ts, so its links follow the
+         stage. The deploy writes what it draws into the page (assemble-site.sh). -->
+    <product-footer product="paysignal" data-prerendered>
+            <footer>
+                
+                <div class="footer-columns">
+                    
+                    <div class="rl-grid rl-grid-fit-m rl-gap-xl">
+                        
+            <div class="rl-column">
+                <a href="/" class="footer-logo">
+                    <img alt="" class="footer-logo-mark" src="/assets/images/paysignal-mark.svg">
+                    <span class="footer-logo-word">PaySignal</span>
+                </a>
+            </div>
+        
+                        
+                        
+            <div class="rl-column rl-gap-xl">
+                <div class="rl-column rl-gap-s">
+                    <span class="footer-heading">Packages</span>
+                    <div class="rl-column rl-gap-m">
+                        
+                            <div class="rl-row rl-nowrap rl-gap-m rl-align-center">
+                                <a class="footer-sdk" target="_blank" rel="noopener noreferrer" href="https://github.com/paysignal/paysignal-dotnet">ASP.NET Core</a>
+                                
+                                        <span class="footer-sdk-sep" aria-hidden="true">/</span>
+                                        <span class="footer-links footer-sdk-links">
+                                            <a target="_blank" rel="noopener noreferrer" href="https://www.nuget.org/packages/PaySignal">NuGet</a>
+                                        </span>
+                                    
+                            </div>
+                        
+                            <div class="rl-row rl-nowrap rl-gap-m rl-align-center">
+                                <a class="footer-sdk" target="_blank" rel="noopener noreferrer" href="https://github.com/paysignal/paysignal-ui">Web components</a>
+                                
+                                        <span class="footer-sdk-sep" aria-hidden="true">/</span>
+                                        <span class="footer-links footer-sdk-links">
+                                            <a target="_blank" rel="noopener noreferrer" href="https://www.npmjs.com/package/@paysignal/ui">npm</a>
+                                        </span>
+                                    
+                            </div>
+                        
+                    </div>
+                </div>
+                
+            </div>
+        
+                        
+            <div class="rl-column rl-gap-s">
+                <span class="footer-heading">Documentation</span>
+                <div class="rl-column rl-gap-m footer-links">
+                    <a href="/docs/start/introduction/">Introduction</a><a href="/docs/signals/overview/">Signals</a><a href="/docs/api/overview/">API</a>
+                </div>
+            </div>
+        
+            <div class="rl-column rl-gap-s">
+                <span class="footer-heading">Licensing</span>
+                <div class="rl-column rl-gap-m footer-links">
+                    <a target="_blank" rel="noopener noreferrer" href="https://github.com/paysignal/paysignal/blob/main/LICENSE">MIT License</a>
+                </div>
+            </div>
+        
+            <div class="rl-column rl-gap-s">
+                <span class="footer-heading">Company</span>
+                <div class="rl-column rl-gap-m footer-links">
+                    <a target="_blank" rel="noopener noreferrer" href="https://my-pre.codesense.dev">Customer portal</a><a target="_blank" rel="noopener noreferrer" href="https://pre.codesense.dev/terms/">Terms of Service</a><a target="_blank" rel="noopener noreferrer" href="https://pre.codesense.dev/privacy/">Privacy Policy</a><a target="_blank" rel="noopener noreferrer" href="https://pre.codesense.dev/refunds/">Refund Policy</a>
+                </div>
+            </div>
+        
+                    </div>
+                </div>
+                <div class="footer-baseline">
+                    <p class="footer-copy">© 2026 Codesense LLC</p>
+                </div>
+            </footer>
+        </product-footer>
+</body>
+</html>

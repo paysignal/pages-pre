@@ -1,0 +1,488 @@
+/* The home page's own rules, on top of relayout.css, pages-base.css and brand.css. Layout is Relayout's classes in
+   the markup; what is here is what they don't cover. */
+
+/* ── Hero ──
+   The shared subtitle is 40rem wide (pages-base.css), where the second line wraps and leaves a word alone on a
+   third. This one is wide enough for each of its two lines; below that width the lines wrap evenly. */
+.section-hero .section-body {
+    max-width: 52rem;
+    text-wrap: balance;
+}
+
+/* The hero ends on the package names, small text, and the band under it opens with its own padding: a full band's
+   padding on both sides of the border left a gap that read as empty. AuthStack's home page does the same. */
+.section-hero {
+    padding-bottom: 2.5rem;
+}
+
+/* ── Highlights ──
+   A class name or an element is read whole, so a chip doesn't break at its hyphens */
+.doc-card-body code {
+    white-space: nowrap;
+}
+
+/* ── Wire up payments and checkout: a provider toggle, the code it changes, and the page it draws ──
+   Layout is Relayout's in index.html. What is here is the toggle, the snippet lines (a block each, so the ones a
+   chip changes can flash), the browser window round the result, and the pricing card and checkout page in it.
+   Three windows side by side at one width where the code's longest lines fit: the backend's two files, the
+   frontend's, and the page they make. Narrower, the two code windows sit side by side over the page, then all three
+   stack. A pane may still be narrower than its longest line: the line scrolls inside its window, and the page
+   doesn't. */
+.section-title--sub {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* An h2 keeps the browser's margin, which a flex column doesn't collapse: below it, enough to match the hero's
+   title over its subtitle */
+.try-title {
+    margin: 0 0 0.75rem;
+}
+
+.try-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4375rem 0.875rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+}
+
+.try-toggle::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    box-sizing: border-box;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+}
+
+.try-toggle:hover {
+    border-color: var(--text-subtle);
+}
+
+.try-toggle[aria-pressed="true"] {
+    color: var(--brand-text);
+    border-color: var(--brand);
+}
+
+.try-toggle[aria-pressed="true"]::before {
+    background: currentColor;
+}
+
+.try-toggle:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.try-panes {
+    display: grid;
+    gap: var(--rl-space-l);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "backend" "frontend" "page";
+}
+
+.try-backend {
+    grid-area: backend;
+}
+
+.try-frontend {
+    grid-area: frontend;
+}
+
+.try-result {
+    grid-area: page;
+}
+
+@media (min-width: 50rem) {
+    .try-panes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas: "backend frontend" "page page";
+    }
+}
+
+@media (min-width: 72rem) {
+    .try-panes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas: "backend frontend page";
+    }
+}
+
+/* A grid item is at least as wide as its content unless told otherwise */
+.try-panes > * {
+    min-width: 0;
+}
+
+.try-caption {
+    margin: 0;
+}
+
+/* The variants of a pane share one grid cell, so the cell is as tall as the tallest and nothing moves when a chip
+   is pressed. Only the one marked data-active shows, and the others are out of the tab order and away from screen
+   readers (visibility), though their text stays in the HTML. */
+.try-stack {
+    display: grid;
+    grid-template-rows: 1fr;
+}
+
+.try-stack > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+
+.try-stack > :not([data-active]) {
+    visibility: hidden;
+}
+
+/* The lines are blocks, so the HTML can put each on its own row: the whitespace between blocks isn't drawn */
+.try-code .code-body {
+    font-size: 0.75rem;
+    line-height: 1.7;
+    padding: 14px 0;
+    white-space: normal;
+}
+
+.try-code .code-body > * {
+    padding: 0 18px;
+}
+
+/* Program.cs is the longest file: it shows as many lines as GrantAccess.cs has (nine), and the rest scrolls */
+.try-code .code-body.try-scroll {
+    max-height: calc(9 * 1.7 * 0.75rem);
+    overflow-y: auto;
+}
+
+.try-code > .code-body:last-child {
+    flex: 1;
+}
+
+.try-file {
+    border-top: 1px solid var(--border);
+}
+
+.try-line {
+    display: block;
+    white-space: pre;
+}
+
+/* The lines a chip changes flash in the brand's tint when their variant shows (home.js adds the class) */
+.try-line--new {
+    animation: try-line-new 1.6s ease-out;
+}
+
+@keyframes try-line-new {
+    from {
+        background: color-mix(in oklab, var(--brand) 22%, transparent);
+    }
+
+    to {
+        background: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .try-line--new {
+        animation: none;
+    }
+}
+
+/* ── The result: the two pages the buyer sees, one above the other, with what takes them from the first to the second ──
+   Each is a browser window. Neither draws the provider's own look: the checkout is a stand-in with the fields and the
+   button a checkout has. */
+.page-frame .code-dot {
+    background: var(--border);
+}
+
+.page-frame-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: var(--bg);
+}
+
+/* The buttons of the stand-in pages are drawn, not pressed */
+.page-frame .btn {
+    cursor: default;
+    pointer-events: none;
+}
+
+.plan {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 16rem;
+    padding: 1.5rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.plan-name {
+    margin: 0;
+    font-weight: 600;
+}
+
+.plan-price {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.plan-price span {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+/* The step between the two pages: a line down from the first, what happens, and an arrow into the second */
+.try-flow {
+    gap: 0;
+}
+
+.try-step {
+    display: flex;
+    flex-direction: column;
+}
+
+.try-step > .code-window {
+    flex: 1;
+}
+
+.try-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    text-align: center;
+}
+
+.try-link-label {
+    margin: 0;
+    max-width: 20rem;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
+.try-link-label strong {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.try-link-line {
+    position: relative;
+    width: 2px;
+    height: 1.25rem;
+    background: var(--text-subtle);
+}
+
+.try-link-line--arrow::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--text-subtle);
+    border-bottom-width: 0;
+}
+
+/* Paddle's checkout opens over the page, which dims: the backdrop is the page behind it. Stripe's is a page of its
+   own, with no backdrop. */
+.checkout-backdrop {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1rem;
+    background: var(--bg-sunken);
+    border-radius: 10px;
+}
+
+.checkout-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 20rem;
+    margin-inline: auto;
+    padding: 1.25rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.25);
+}
+
+.checkout-panel--page {
+    box-shadow: none;
+}
+
+.checkout-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+}
+
+.checkout-title {
+    font-weight: 600;
+}
+
+.checkout-summary {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* A field, with what it asks for inside it */
+.checkout-field {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.checkout-pay {
+    justify-content: center;
+}
+
+/* ── After the buyer pays: the provider calls the webhook, and the signal reaches the handler ──
+   Four steps in a row, with an arrow between each pair, and one under the other below 50rem. The first step is
+   the provider's own, so it changes with the chip; the rest are the same for both. */
+.then-steps {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 50rem) {
+    .then-steps {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.then-step {
+    position: relative;
+    box-sizing: border-box;
+    padding: 1rem 1.25rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.then-title {
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+}
+
+.then-detail {
+    margin: 0 0 0.375rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+.then-detail:last-child {
+    margin-bottom: 0;
+}
+
+.then-detail code {
+    font-size: 0.75rem;
+}
+
+/* The arrow after a step: down below 50rem, and right from there */
+.then-step:not(:last-child)::before,
+.then-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+}
+
+.then-step:not(:last-child)::after {
+    bottom: -1.5rem;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 1rem;
+    background: var(--text-subtle);
+}
+
+.then-step:not(:last-child)::before {
+    bottom: -1.75rem;
+    left: calc(50% - 5px);
+    border-top: 6px solid var(--text-subtle);
+    border-right: 5px solid transparent;
+    border-left: 5px solid transparent;
+}
+
+@media (min-width: 50rem) {
+    .then-step:not(:last-child)::after {
+        top: calc(50% - 1px);
+        right: -1.5rem;
+        bottom: auto;
+        left: auto;
+        width: 1rem;
+        height: 2px;
+    }
+
+    .then-step:not(:last-child)::before {
+        top: calc(50% - 5px);
+        right: -1.75rem;
+        bottom: auto;
+        left: auto;
+        border-top: 5px solid transparent;
+        border-right: 0;
+        border-bottom: 5px solid transparent;
+        border-left: 6px solid var(--text-subtle);
+    }
+}
+
+/* The code chips of the first step flash when the chip changes them: from the tint to the chip's own background,
+   not to transparent, which it would then snap back from */
+.then-detail .try-line--new {
+    animation-name: then-code-new;
+}
+
+@keyframes then-code-new {
+    from {
+        background: color-mix(in oklab, var(--brand) 22%, var(--bg-sunken));
+    }
+
+    to {
+        background: var(--bg-sunken);
+    }
+}
+
+/* A band of space above the steps, so they read as what comes after the three windows */
+.try-then {
+    margin-top: 1rem;
+}
+
+/* ── Package tiles ──
+   The names of the package tiles are links to their repositories, as the registry names under them are, so they take
+   the brand colour on hover too. This is the site's own rule: pages-base.css is a copy of the shared file and isn't
+   edited here. */
+a.sdk-item-name {
+    transition: color .15s;
+}
+
+a.sdk-item-name:hover {
+    color: var(--brand-text);
+}

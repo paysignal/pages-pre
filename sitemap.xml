@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://paysignal.dev/</loc></url>
+  <url><loc>https://paysignal.dev/docs/</loc></url>
+  <url><loc>https://paysignal.dev/docs/api/overview/</loc></url>
+  <url><loc>https://paysignal.dev/docs/dotnet/admin-pages/</loc></url>
+  <url><loc>https://paysignal.dev/docs/dotnet/admin/</loc></url>
+  <url><loc>https://paysignal.dev/docs/dotnet/configuration/</loc></url>
+  <url><loc>https://paysignal.dev/docs/dotnet/logging/</loc></url>
+  <url><loc>https://paysignal.dev/docs/dotnet/overview/</loc></url>
+  <url><loc>https://paysignal.dev/docs/dotnet/paddle/</loc></url>
+  <url><loc>https://paysignal.dev/docs/dotnet/routes/</loc></url>
+  <url><loc>https://paysignal.dev/docs/dotnet/stripe/</loc></url>
+  <url><loc>https://paysignal.dev/docs/signals/behaviour/</loc></url>
+  <url><loc>https://paysignal.dev/docs/signals/json/</loc></url>
+  <url><loc>https://paysignal.dev/docs/signals/overview/</loc></url>
+  <url><loc>https://paysignal.dev/docs/start/introduction/</loc></url>
+  <url><loc>https://paysignal.dev/docs/ui/buy/</loc></url>
+  <url><loc>https://paysignal.dev/docs/ui/checkout/</loc></url>
+  <url><loc>https://paysignal.dev/docs/ui/events/</loc></url>
+  <url><loc>https://paysignal.dev/docs/ui/overview/</loc></url>
+  <url><loc>https://paysignal.dev/docs/ui/portal/</loc></url>
+</urlset>
